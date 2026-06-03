@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Modal, HPP, Profit & Pengeluaran</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Dashboard Usaha</p>
+        <h1>Modal, HPP, Penjualan, Profit & Pengeluaran</h1>
+        <p class="subtitle">Data tersimpan online lewat Firebase Firestore, bisa dibuka bersama dari web masing-masing.</p>
+      </div>
+      <button id="refreshBtn" class="ghost">Refresh Data</button>
+    </section>
+
+    <section class="cards" id="summaryCards">
+      <article class="card"><span>Modal Awal</span><strong id="sumModal">Rp0</strong></article>
+      <article class="card"><span>Total HPP</span><strong id="sumHpp">Rp0</strong></article>
+      <article class="card"><span>Omset Penjualan</span><strong id="sumPenjualan">Rp0</strong></article>
+      <article class="card"><span>Pengeluaran</span><strong id="sumPengeluaran">Rp0</strong></article>
+      <article class="card profit"><span>Profit Bersih</span><strong id="sumProfit">Rp0</strong></article>
+      <article class="card"><span>Sisa Modal</span><strong id="sumSisaModal">Rp0</strong></article>
+    </section>
+
+    <section class="grid">
+      <form id="transactionForm" class="panel">
+        <h2>Tambah Data</h2>
+        <label>Tanggal
+          <input type="date" id="tanggal" required />
+        </label>
+        <label>Nama / Keterangan
+          <input type="text" id="nama" placeholder="Contoh: Otak-otak / Beli bahan / Penjualan hari ini" required />
+        </label>
+        <label>Kategori
+          <select id="kategori" required>
+            <option value="modal">Modal Awal / Tambahan Modal</option>
+            <option value="hpp">HPP / Modal Produk</option>
+            <option value="penjualan">Penjualan / Omset</option>
+            <option value="pengeluaran">Pengeluaran Operasional</option>
+          </select>
+        </label>
+        <label>Jumlah Uang
+          <input type="number" id="jumlah" min="0" placeholder="Contoh: 50000" required />
+        </label>
+        <label>Catatan Opsional
+          <textarea id="catatan" rows="3" placeholder="Contoh: beli minyak, plastik, bahan baku"></textarea>
+        </label>
+        <button type="submit">Simpan Data</button>
+        <p id="status" class="status"></p>
+      </form>
+
+      <section class="panel">
+        <div class="panelHead">
+          <h2>Riwayat Data</h2>
+          <select id="filterKategori">
+            <option value="semua">Semua</option>
+            <option value="modal">Modal</option>
+            <option value="hpp">HPP</option>
+            <option value="penjualan">Penjualan</option>
+            <option value="pengeluaran">Pengeluaran</option>
+          </select>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Kategori</th>
+                <th>Keterangan</th>
+                <th>Jumlah</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dataTable">
+              <tr><td colspan="5">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
